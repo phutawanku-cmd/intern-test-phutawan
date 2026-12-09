@@ -1,0 +1,20 @@
+# dependencies / build output
+node_modules/
+dist/
+build/
+
+# secrets
+.env
+.env.*
+*.pem
+
+# python (ถ้ามี)
+venv/
+__pycache__/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
