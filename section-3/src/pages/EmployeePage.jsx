@@ -13,6 +13,7 @@ export default function EmployeePage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [filter, setFilter] = useState('All');
 
   // งานที่กำลังเปลี่ยนสถานะอยู่ (กดซ้ำไม่ได้) และ error ของการเปลี่ยนสถานะ
   const [updatingId, setUpdatingId] = useState(null);
@@ -56,7 +57,7 @@ export default function EmployeePage() {
       setUpdatingId(null);
     }
   };
-
+const visible = tasks.filter((t) => filter === 'All' || t.status === filter);
   return (
     <main className="container">
       <Header title="หน้า Employee" />
@@ -64,6 +65,11 @@ export default function EmployeePage() {
 
       <section className="card">
         <h2>งานของฉัน ({tasks.length})</h2>
+        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+        <option value="All">ทั้งหมด</option>
+        <option value={STATUS.TODO}>To Do</option>
+        <option value={STATUS.DONE}>Done</option>
+        </select>
 
         {actionError && (
           <p className="error" role="alert">
@@ -88,7 +94,7 @@ export default function EmployeePage() {
 
         {!loading && !loadError && tasks.length > 0 && (
           <ul className="task-list">
-            {tasks.map((task) => (
+            {visible.map((task) => (
               <li key={task.id} className="task-item">
                 <span className="task-title">{task.title}</span>
                 <span className={task.status === STATUS.DONE ? 'badge badge-done' : 'badge'}>
